@@ -1,0 +1,48 @@
+body {
+  margin: 0;
+  background: black;
+  font-family: Arial, sans-serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  text-align: center;
+}
+
+.title {
+  color: gray;
+  letter-spacing: 2px;
+}
+
+.speed {
+  font-size: 80px;
+  color: #00ff00;
+  text-shadow: 0 0 20px #00ff00;
+  margin: 20px 0;
+}
+
+.panel {
+  border: 2px solid;
+  border-radius: 12px;
+  padding: 10px 20px;
+  margin: 15px;
+}
+
+.cyan {
+  border-color: cyan;
+  color: cyan;
+}
+
+.orange {
+  border-color: orange;
+  color: orange;
+}
+
+.label {
+  font-size: 12px;
+  color: gray;
+}
