@@ -7,17 +7,21 @@ let audioUnlocked = false;
 const currentSpeedEl = document.getElementById("currentSpeed");
 const sessionHighEl = document.getElementById("sessionHigh");
 const allTimeHighEl = document.getElementById("allTimeHigh");
+
 const startButton = document.getElementById("startButton");
 const startScreen = document.getElementById("startScreen");
+const mainUI = document.getElementById("mainUI");
 
 allTimeHighEl.textContent = Math.floor(allTimeHigh) + " MPH";
 
+// Unlock speech for mobile
 function unlockAudio() {
   const test = new SpeechSynthesisUtterance("Speedometer activated");
   speechSynthesis.speak(test);
   audioUnlocked = true;
 }
 
+// Speak only if moving
 function speak(speed) {
   if (!audioUnlocked) return;
   if (speed < 1) return;
@@ -77,8 +81,14 @@ function startGPS() {
   }
 }
 
+// THIS is the important part
 startButton.onclick = () => {
   unlockAudio();
   startGPS();
+
+  // hide the start button screen
   startScreen.classList.add("hidden");
+
+  // show the original HUD UI
+  mainUI.classList.remove("hidden");
 };
