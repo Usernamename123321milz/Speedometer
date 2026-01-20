@@ -9,7 +9,6 @@ const sessionHighEl = document.getElementById("sessionHigh");
 const allTimeHighEl = document.getElementById("allTimeHigh");
 const startButton = document.getElementById("startButton");
 const startScreen = document.getElementById("startScreen");
-const mainApp = document.getElementById("mainApp");
 
 allTimeHighEl.textContent = Math.floor(allTimeHigh) + " MPH";
 
@@ -21,6 +20,8 @@ function unlockAudio() {
 
 function speak(speed) {
   if (!audioUnlocked) return;
+  if (speed < 1) return;
+
   const msg = new SpeechSynthesisUtterance(
     `New high speed, ${Math.floor(speed)} miles per hour`
   );
@@ -36,7 +37,7 @@ function updateSpeed(speedMPS) {
 
   const now = Date.now();
 
-  if (speedMPH > sessionHigh) {
+  if (speedMPH > sessionHigh && speedMPH >= 1) {
     sessionHigh = speedMPH;
     sessionHighEl.textContent = Math.floor(sessionHigh) + " MPH";
     lastHighTime = now;
@@ -80,5 +81,4 @@ startButton.onclick = () => {
   unlockAudio();
   startGPS();
   startScreen.classList.add("hidden");
-  mainApp.classList.remove("hidden");
 };
